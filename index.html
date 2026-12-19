@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluentFlow | Estudos de Inglês</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-layout">
+
+        <!-- COLUNA PRINCIPAL (ESQUERDA) -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="hero">
+                <h1>FluentFlow</h1>
+                <p>Seu painel de estudos de inglês</p>
+            </header>
+
+            <!-- INDICADORES -->
+            <section class="stats" aria-label="Estatísticas de estudos">
+                <div class="card stat-card">
+                    <h3>🔥 Sequência</h3>
+                    <p id="streak">0 dias</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>⏱️ Meta Diária</h3>
+                    <p>60 min</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>📚 Frases Salvas</h3>
+                    <p id="phraseCount">0</p>
+                </div>
+            </section>
+
+            <!-- ROTEIRO DE ESTUDOS -->
+            <section class="study-guide" aria-label="Roteiro de estudos">
+                <div class="section-header">
+                    <h2>Roteiro de Estudos</h2>
+                    <span class="badge">4 blocos • 60 min</span>
+                </div>
+
+                <div class="guide-grid">
+                    <article class="guide-item">
+                        <div class="guide-top">
+                            <h3>Escutar</h3>
+                            <span>15 min</span>
+                        </div>
+                        <ul>
+                            <li>Escolha um vídeo ou podcast em inglês.</li>
+                            <li>Ouça e anote três expressões novas.</li>
+                            <li>Repita os trechos mais difíceis.</li>
+                        </ul>
+                        <button type="button" class="guide-notes-btn" data-skill="listening">
+                            Anotações
+                        </button>
+                    </article>
+
+                    <article class="guide-item">
+                        <div class="guide-top">
+                            <h3>Ler</h3>
+                            <span>15 min</span>
+                        </div>
+                        <ul>
+                            <li>Escolha um texto adequado ao seu nível.</li>
+                            <li>Leia com atenção.</li>
+                            <li>Identifique palavras desconhecidas.</li>
+                        </ul>
+                        <button type="button" class="guide-notes-btn" data-skill="reading">
+                            Anotações
+                        </button>
+                    </article>
+
+                    <article class="guide-item">
+                        <div class="guide-top">
+                            <h3>Escrever</h3>
+                            <span>15 min</span>
+                        </div>
+                        <ul>
+                            <li>Escreva cinco frases sobre seu dia.</li>
+                            <li>Utilize palavras que aprendeu recentemente.</li>
+                            <li>Registre suas dúvidas.</li>
+                        </ul>
+                        <button type="button" class="guide-notes-btn" data-skill="writing">
+                            Anotações
+                        </button>
+                    </article>
+
+                    <article class="guide-item">
+                        <div class="guide-top">
+                            <h3>Falar</h3>
+                            <span>15 min</span>
+                        </div>
+                        <ul>
+                            <li>Leia frases em voz alta.</li>
+                            <li>Repita a pronúncia de expressões.</li>
+                            <li>Tente falar durante dois minutos sem ler.</li>
+                        </ul>
+                        <button type="button" class="guide-notes-btn" data-skill="speaking">
+                            Anotações
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- BANCO DE FRASES + RECURSOS E LINKS -->
+            <div class="middle-row">
+
+                <!-- BANCO DE FRASES -->
+                <section class="phrases card-box">
+                    <h2>Banco de Frases</h2>
+
+                    <form id="phraseForm">
+                        <input
+                            type="text"
+                            id="phraseEnglish"
+                            placeholder="Frase em inglês"
+                            aria-label="Frase em inglês"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="phrasePortuguese"
+                            placeholder="Tradução"
+                            aria-label="Tradução em português"
+                            required
+                        >
+
+                        <button type="submit" id="addPhrase">
+                            Adicionar
+                        </button>
+                    </form>
+
+                    <div id="phraseList" aria-live="polite"></div>
+                </section>
+
+                <!-- RECURSOS E LINKS ÚTEIS -->
+                <section class="resources card-box">
+                    <h2>Recursos e Links</h2>
+
+                    <form id="resourceForm">
+                        <input
+                            type="text"
+                            id="resourceTitle"
+                            placeholder="Canal, site ou ferramenta (ex: BBC Learning)"
+                            aria-label="Nome do recurso"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="resourceNote"
+                            placeholder="Link (https://...) ou para que usar"
+                            aria-label="Link ou anotação de estudo"
+                            required
+                        >
+
+                        <button type="submit" id="addResource">
+                            Salvar
+                        </button>
+                    </form>
+
+                    <div id="resourceList" aria-live="polite"></div>
+                </section>
+
+            </div>
+
+            <!-- DIÁRIO DE ESTUDOS POR DATA -->
+            <section class="journal card-box">
+                <div class="journal-header">
+                    <h2>Diário de Estudos</h2>
+                    <span id="journalDate"></span>
+                </div>
+
+                <p class="journal-description">
+                    Registre o que você aprendeu em cada dia de estudo.
+                </p>
+
+                <label for="journalDateSelect" class="journal-label">
+                    Selecionar data
+                </label>
+
+                <input
+                    type="date"
+                    id="journalDateSelect"
+                    aria-label="Selecionar data do diário"
+                >
+
+                <textarea
+                    id="journal"
+                    placeholder="O que você aprendeu hoje? Quais palavras ou expressões praticou?"
+                    aria-label="Anotação do diário"
+                ></textarea>
+
+                <p id="journal-status" aria-live="polite"></p>
+
+                <div class="journal-history">
+                    <h3>Registros anteriores</h3>
+                    <div id="journalEntries"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BARRA LATERAL FIXA (DIREITA) -->
+        <aside class="sidebar" aria-label="Painel de acompanhamento">
+
+            <!-- PROGRESSO DE HOJE -->
+            <section class="progress-card sidebar-card">
+                <div class="progress-top">
+                    <h2>Progresso de Hoje</h2>
+                    <span id="progress-text">0%</span>
+                </div>
+
+                <div class="progress-bar"
+                     role="progressbar"
+                     aria-label="Progresso diário"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0"
+                     id="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- MISSÕES -->
+            <section class="mission sidebar-card">
+                <h2>✅ Missão de Hoje</h2>
+
+                <div class="task-list">
+                    <label>
+                        <input type="checkbox" class="task">
+                        Escutar (15 min)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="task">
+                        Ler (15 min)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="task">
+                        Escrever (15 min)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="task">
+                        Falar (15 min)
+                    </label>
+                </div>
+
+                <p id="mission-message" aria-live="polite"></p>
+            </section>
+
+            <!-- CRONÔMETRO -->
+            <section class="study-timer sidebar-card">
+                <h2>Cronômetro</h2>
+
+                <label for="timerActivity" class="timer-label">
+                    Habilidade
+                </label>
+
+                <select id="timerActivity">
+                    <option value="Escutar">Escutar</option>
+                    <option value="Ler">Ler</option>
+                    <option value="Escrever">Escrever</option>
+                    <option value="Falar">Falar</option>
+                </select>
+
+                <div class="timer-display" id="timerDisplay" role="timer">
+                    15:00
+                </div>
+
+                <div class="timer-buttons">
+                    <button type="button" id="startTimer">Iniciar</button>
+                    <button type="button" id="pauseTimer">Pausar</button>
+                    <button type="button" id="resetTimer">Reiniciar</button>
+                </div>
+
+                <p id="timerMessage" class="timer-message" aria-live="polite"></p>
+            </section>
+
+        </aside>
+
+    </div>
+
+    <!-- MODAL / BLOCO DE NOTAS POR HABILIDADE -->
+    <div id="notesModal" class="notes-modal" hidden>
+        <div class="notes-dialog" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+            <div class="notes-header">
+                <h3 id="notesTitle">Anotações</h3>
+                <button type="button" id="closeNotesModal" class="delete-button">Fechar</button>
+            </div>
+
+            <label for="notesText" class="notes-label">Anotações do bloco</label>
+            <textarea id="notesText" placeholder="Escreva suas anotações aqui..."></textarea>
+
+            <div class="notes-link-row">
+                <input type="url" id="notesLinkInput" placeholder="https://... (salvar link útil)">
+                <button type="button" id="addNotesLink">Salvar link</button>
+            </div>
+            <ul id="notesLinksList" class="notes-links"></ul>
+
+            <div class="notes-upload-row">
+                <label for="notesFileInput" class="notes-label">Materiais (arquivos leves até 700 KB)</label>
+                <input type="file" id="notesFileInput" multiple>
+                <ul id="notesFilesList" class="notes-files"></ul>
+            </div>
+
+            <p id="notesStatus" class="notes-status" aria-live="polite"></p>
+        </div>
+    </div>
+</body>
+</html>
